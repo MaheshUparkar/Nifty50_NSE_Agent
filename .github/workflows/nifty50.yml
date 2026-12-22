@@ -31,7 +31,7 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
 
-        run: python agent.py
+        run: python fetch_nifty50_nselib.py
 
       - name: Keep a copy of the SQLite file
         if: always()
