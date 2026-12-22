@@ -1,0 +1,41 @@
+name: Nifty 50 daily agent
+
+on:
+  schedule:
+    - cron: "30 12 * * 1-5"   # 12:30 UTC = 6:00 PM IST, Monday to Friday
+  workflow_dispatch:          # adds a manual "Run workflow" button
+
+permissions:
+  contents: read
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Kolkata        # so datetime.now() in the script gives IST
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run agent
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: python fetch_nifty50_nselib.py
+
+      - name: Keep a copy of the SQLite file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nifty50-db
+          path: nifty50.db
+          if-no-files-found: ignore

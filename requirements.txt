@@ -1,0 +1,5 @@
+nselib
+pandas
+pandas-market-calendars
+requests
+supabase
