@@ -4,13 +4,3 @@ pandas-market-calendars
 requests
 supabase
 python-dotenv
-math
-pathlib
-base64
-json
-os
-zoneinfo
-sqlite3
-time
-datetime
-
